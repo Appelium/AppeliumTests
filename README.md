@@ -10,21 +10,21 @@ For more info, visit [Appelium.com](https://www.appelium.com).
 
 ## Installation
 
-### CocoaPods
+### Carthage
 
-To integrate AppeliumTests SDK into your Xcode project using [CocoaPods](https://cocoapods.org), add it to your `Podfile`:
+To integrate AppeliumTests SDK into your Xcode project using [Carthage](https://github.com/Carthage/Carthage), add this to your `Cartfile`:
 
-```ruby
-target 'YourUITestsTarget' do
-	pod 'AppeliumTests'
-end
+```
+binary "https://api.appelium.com/v1/sdkArchives/AppeliumTestsKit.json"
 ```
 
-Then, run the following command:
+Then run:
 
 ```bash
-$ pod install
+carthage update --platform iOS --use-xcframeworks
 ```
+
+Once it finishes, drag the `AppeliumTestsKit.xcframework` into your UI Tests target.
 
 ## Usage
 
