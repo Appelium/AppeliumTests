@@ -35,6 +35,7 @@ In order to workaround this, we can use a mechanism provided by the `NSPrincipal
 1. In your UI Tests target, create a simple class called `UITestsSetup`:
 
 	```swift
+	@MainActor
 	class UITestsSetup: NSObject {
 	
 		override init() {
