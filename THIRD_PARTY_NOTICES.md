@@ -15,42 +15,6 @@ you may redistribute such product without providing attribution as would
 otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
 ```
 
-## SwiftCrypto
-
-https://github.com/apple/swift-crypto
-
-Copyright (c) 2019-2020 Apple Inc. and the SwiftCrypto project authors. Licensed under the Apache License, Version 2.0, at the end of this file. From its NOTICE file:
-
-```text
-                            The SwiftCrypto Project
-                            =======================
-
-Please visit the SwiftCrypto web site for more information:
-
-  * https://github.com/apple/swift-crypto
-
-Copyright 2019 The SwiftCrypto Project
-
-The SwiftCrypto Project licenses this file to you under the Apache License,
-version 2.0 (the "License"); you may not use this file except in compliance
-with the License. You may obtain a copy of the License at:
-
-  https://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
-WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
-License for the specific language governing permissions and limitations
-under the License.
-
-This product contains a derivation of various files from SwiftNIO.
-
-  * LICENSE (Apache License 2.0):
-    * https://www.apache.org/licenses/LICENSE-2.0
-  * HOMEPAGE:
-    * https://github.com/apple/swift-nio
-```
-
 ## Zstandard
 
 https://github.com/facebook/zstd
@@ -92,7 +56,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ## Apache License, Version 2.0
 
-Applies to SwiftProtobuf and SwiftCrypto.
+Applies to SwiftProtobuf.
 
 ```text
                                  Apache License
