@@ -38,4 +38,4 @@ Start the SDK only from this class: started from `setUp()`, it reports nothing. 
 
 The [developer portal](https://developer.appelium.com/documentation/tests/ios/integration/) describes test plan names, parallel runs on several machines, [console logs](https://developer.appelium.com/documentation/tests/ios/console-logs/), [network logs](https://developer.appelium.com/documentation/tests/ios/network-logs/) and the [test helpers](https://developer.appelium.com/documentation/tests/ios/test-helpers/). The [release notes](https://developer.appelium.com/release-notes/) list what each version adds.
 
-To see the console logs, network logs and crashes of the app in each test report, also add [AppeliumFeedback](https://github.com/Appelium/AppeliumFeedback) to the app.
+To see the console logs, network logs and crashes of the app in each test report, also add [AppeliumFeedback](https://github.com/Appelium/AppeliumFeedback) to the app. For Android UI tests, see [AppeliumTests for Android](https://github.com/Appelium/AppeliumTests-Android) and its [integration guide](https://developer.appelium.com/documentation/tests/android/integration/).
