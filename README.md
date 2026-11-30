@@ -1,62 +1,41 @@
 # AppeliumTests iOS SDK
 
-[Appelium](https://www.appelium.com) is a platform and a set of tools for improving the quality of mobile apps.
-
-AppeliumTests is a companion SDK to be integrated into your UI Testing target in order to enable tests reporting to Appelium dashboard.
-
-The SDK automatically captures videos of all of your tests and supplements them with full application logs, network logs and a screenshot at the time of test failure.
-
-For more info, visit [Appelium.com](https://www.appelium.com).
+AppeliumTests [records your XCUITests](https://www.appelium.com/ui-tests-recording) for [Appelium](https://www.appelium.com/), the mobile app quality platform hosted in Switzerland: a video of every test, the logs of the test runner and the app, and a screenshot at each failure. Appelium groups similar failures across runs and detects flaky tests.
 
 ## Installation
 
-### Carthage
+In Xcode, choose **File › Add Package Dependencies…**, enter `https://github.com/Appelium/AppeliumTests.git` and add the **AppeliumTestsKit** product to your **UI test target**, not to the app. The [integration guide](https://developer.appelium.com/documentation/tests/ios/integration/) also covers `Package.swift` and Carthage.
 
-To integrate AppeliumTests SDK into your Xcode project using [Carthage](https://github.com/Carthage/Carthage), add this to your `Cartfile`:
+## Start the SDK
 
+UI tests have no app delegate, so the SDK starts in a class that XCTest creates before the first test. Add it to your UI test target:
+
+```swift
+import AppeliumTestsKit
+
+@MainActor
+final class UITestsSetup: NSObject {
+
+    override init() {
+        super.init()
+
+        AppeliumTests.start(apiKey: "YOUR_API_KEY")
+    }
+
+}
 ```
-binary "https://api.appelium.com/v1/sdkArchives/AppeliumTestsKit.json"
+
+Then name the class in the `Info.plist` of your UI test bundle, after the name of the target's module:
+
+```xml
+<key>NSPrincipalClass</key>
+<string>UITests.UITestsSetup</string>
 ```
 
-Then run:
+Start the SDK only from this class: started from `setUp()`, it reports nothing. You find the API key in the settings of your application in the [Dashboard](https://dashboard.appelium.com/settings/applications). UI test recording is part of the [PRO and ENTERPRISE plans](https://www.appelium.com/pricing).
 
-```bash
-carthage update --platform iOS --use-xcframeworks
-```
+## Documentation
 
-Once it finishes, drag the `AppeliumTestsKit.xcframework` into your UI Tests target.
+The [developer portal](https://developer.appelium.com/documentation/tests/ios/integration/) describes test plan names, parallel runs on several machines, [console logs](https://developer.appelium.com/documentation/tests/ios/console-logs/), [network logs](https://developer.appelium.com/documentation/tests/ios/network-logs/) and the [test helpers](https://developer.appelium.com/documentation/tests/ios/test-helpers/). The [release notes](https://developer.appelium.com/release-notes/) list what each version adds.
 
-## Usage
-
-Since the UI Tests on iOS are not a self contained app they don't have such an obvious entry point as `application:didFinishLaunchingWithOptions:`.
-
-In order to workaround this, we can use a mechanism provided by the `NSPrincipalClass`.
-
-1. In your UI Tests target, create a simple class called `UITestsSetup`:
-
-	```swift
-	@MainActor
-	class UITestsSetup: NSObject {
-	
-		override init() {
-			super.init()
-			
-			AppeliumTests.start(apiKey: <#api key#>)
-			AppeliumTests.screenRecordingEnabled = true
-		}
-		
-	}
-	```
-	
-	> You can create an `api key` or find an existing one [here](https://dashboard.appelium.com/settings/tests).
-
-2. In the `Info.plist` file of your UI Tests bundle add the following key:
-
-    ```XML
-	<key>NSPrincipalClass</key>
-	<string>UITests.UITestsSetup</string>
-    ```
-    
-    Note the `UITests.` prefix - it is the name of the Swift module where we created the `UITestsSetup` class.
-
-3. Run the tests :)
+To see the console logs, network logs and crashes of the app in each test report, also add [AppeliumFeedback](https://github.com/Appelium/AppeliumFeedback) to the app.
